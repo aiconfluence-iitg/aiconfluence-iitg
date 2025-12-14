@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Confluence 2025 | IIT Guwahati</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --dark: #050510;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-glow: 0 0 10px rgba(0, 242, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Dynamic Background --- */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), #ffffff, var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: hue-rotate 5s infinite linear;
+        }
+
+        @keyframes hue-rotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(5, 5, 16, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: white;
+            text-shadow: var(--text-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+            box-shadow: var(--text-glow);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: -1;
+            transition: 0.4s;
+        }
+
+        .cta-btn:hover::before {
+            left: 0;
+        }
+
+        .cta-btn:hover {
+            color: var(--dark);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* --- Countdown --- */
+        .timer-container {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .time-box {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            min-width: 100px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .time-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::before {
+            content: 'AI_2025';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5rem;
+            opacity: 0.05;
+            white-space: nowrap;
+            z-index: -1;
+        }
+
+        /* --- Grid Layouts --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px -10px rgba(0, 242, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Timeline (Schedule) --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--glass-border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .container-tl {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .container-tl::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--dark);
+            border: 2px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        .left::before { content: " "; height: 0; position: absolute; top: 22px; width: 0; z-index: 1; right: 30px; border: medium solid white; border-width: 10px 0 10px 10px; border-color: transparent transparent transparent var(--glass-border); }
+        .right::before { content: " "; height: 0; position: absolute; top: 22px; width: 0; z-index: 1; left: 30px; border: medium solid white; border-width: 10px 10px 10px 0; border-color: transparent var(--glass-border) transparent transparent; }
+        .right::after { left: -10px; }
+
+        .tl-content {
+            padding: 20px 30px;
+            background: var(--glass);
+            position: relative;
+            border-radius: 6px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* --- Venue --- */
+        .venue-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .venue-info h3 { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+        .venue-info p { margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+        /* --- Footer --- */
+        footer {
+            padding: 3rem 5%;
+            background: black;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-logo { font-family: 'Orbitron'; font-size: 1.5rem; color: white; margin-bottom: 1rem; display: block;}
+        .socials { margin-top: 1rem; }
+        .socials a { color: white; margin: 0 10px; font-size: 1.2rem; transition: 0.3s; }
+        .socials a:hover { color: var(--primary); text-shadow: var(--text-glow); }
+
+        /* --- Mobile Responsive --- */
+        @media screen and (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .timeline::after { left: 31px; }
+            .container-tl { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .container-tl::before { left: 60px; border: medium solid white; border-width: 10px 10px 10px 0; border-color: transparent var(--glass-border) transparent transparent; }
+            .left::after, .right::after { left: 21px; }
+            .right { left: 0%; }
+        }
+        
+        .glitch-wrapper {
+             position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <nav>
+        <div class="logo">AI<span style="color:var(--primary)">CONFLUENCE</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">Themes</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#venue">Venue</a>
+        </div>
+        <button class="cta-btn" onclick="window.location.href='https://event.iitg.ac.in/ai_confluence/'">Register Now</button>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="glitch-wrapper">
+            <h1 class="gradient-text">IITG AI CONFLUENCE</h1>
+        </div>
+        <h1>2025</h1>
+        <p>Unleashing Talent & Catalyzing Technological Innovation</p>
+        
+        <div class="timer-container">
+            <div class="time-box">
+                <span class="time-val" id="days">00</span>
+                <span class="time-label">Days</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="hours">00</span>
+                <span class="time-label">Hours</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="minutes">00</span>
+                <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-box">
+                <span class="time-val" id="seconds">00</span>
+                <span class="time-label">Seconds</span>
+            </div>
+        </div>
+
+        <button class="cta-btn" style="border-radius: 50px;">Explore Event</button>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Core Pillars</h2>
+        <div class="card-grid">
+            <div class="glass-card">
+                <i class="fas fa-brain card-icon"></i>
+                <h3>Unleashing Talent</h3>
+                <p>A premier platform for students to showcase DS & AI projects, connecting learners with industry experts to bridge academic pursuits with professional opportunities.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-network-wired card-icon" style="color: var(--primary)"></i>
+                <h3>Fostering Awareness</h3>
+                <p>Dedicated to increasing understanding of AI technologies through knowledge sharing, community engagement, and highlighting real-world applications.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-rocket card-icon"></i>
+                <h3>Technological Innovation</h3>
+                <p>Driving cutting-edge advancements by creating an environment that encourages experimentation, collaboration, and the development of impactful solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule">
+        <h2 class="section-title">Event Roadmap</h2>
+        <div class="timeline">
+            <div class="container-tl left">
+                <div class="tl-content">
+                    <h3 style="color:var(--primary)">Dec 27 - Day 1</h3>
+                    <p>Inauguration & Keynote Speeches by Industry Leaders.</p>
+                </div>
+            </div>
+            <div class="container-tl right">
+                <div class="tl-content">
+                    <h3 style="color:var(--secondary)">Dec 27 - Hackathon</h3>
+                    <p>24-Hour AI Hackathon Kickoff. Build solutions for real-world problems.</p>
+                </div>
+            </div>
+            <div class="container-tl left">
+                <div class="tl-content">
+                    <h3 style="color:var(--primary)">Dec 28 - Day 2</h3>
+                    <p>Research Paper Presentations & Panel Discussions.</p>
+                </div>
+            </div>
+            <div class="container-tl right">
+                <div class="tl-content">
+                    <h3 style="color:var(--secondary)">Dec 28 - Closing</h3>
+                    <p>Award Ceremony & Networking Gala.</p>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:20px; opacity:0.6;">*Detailed schedule updating soon</p>
+    </section>
+
+    <section id="venue">
+        <h2 class="section-title">The Arena</h2>
+        <div class="venue-wrapper">
+            <div class="venue-info">
+                <h3>Dr. Bhupen Hazarika Auditorium</h3>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> IIT Guwahati, Assam, India</p>
+                <p>Experience the confluence in one of India's premier institutes.</p>
+                <br>
+                <a href="#" class="cta-btn">View on Map</a>
+            </div>
+            <div class="glass-card" style="width: 300px; height: 200px; display:flex; align-items:center; justify-content:center; background: rgba(0,242,255,0.05);">
+                 <i class="fas fa-location-arrow" style="font-size: 4rem; opacity: 0.5;"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">AI CONFLUENCE 2025</span>
+        <p>Organized by Online Education & Skilling, IIT Guwahati</p>
+        <p>Contact: oesoff@iitg.ac.in</p>
+        <div class="socials">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // --- Countdown Timer ---
+        const eventDate = new Date("Dec 27, 2025 09:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.querySelector(".timer-container").innerHTML = "<h3>Event Started!</h3>";
+            }
+        }, 1000);
+
+        // --- Particle Background (Three.js) ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const geometry = new THREE.BufferGeometry();
+        const particlesCount = 700;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 15; // Spread
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.02,
+            color: 0x00f2ff,
+            transparent: true,
+            opacity: 0.8,
+        });
+
+        const particlesMesh = new THREE.Points(geometry, material);
+        scene.add(particlesMesh);
+
+        camera.position.z = 3;
+
+        // Mouse Interaction
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX / window.innerWidth - 0.5;
+            mouseY = event.clientY / window.innerHeight - 0.5;
+        });
+
+        const animate = () => {
+            requestAnimationFrame(animate);
+
+            particlesMesh.rotation.y += 0.001;
+            particlesMesh.rotation.x += 0.001;
+
+            // Interactive movement
+            particlesMesh.rotation.x += mouseY * 0.05;
+            particlesMesh.rotation.y += mouseX * 0.05;
+
+            renderer.render(scene, camera);
+        };
+
+        animate();
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
